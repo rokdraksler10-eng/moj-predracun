@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registracija — Slovenski Poker</title>
+  <link rel="stylesheet" href="/css/poker.css">
+</head>
+<body>
+  <div class="center-card">
+    <h1>Registracija</h1>
+    <p class="subtitle">Dobis 10000 cipov za zacetek</p>
+
+    <div id="alert" class="alert alert-error" style="display:none"></div>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label for="email">E-postni naslov</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="nickname">Vzdevek (3-20 znakov, A-Z 0-9 _)</label>
+        <input type="text" id="nickname" name="nickname" pattern="[A-Za-z0-9_]{3,20}" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Geslo (vsaj 8 znakov)</label>
+        <input type="password" id="password" name="password" minlength="8" required autocomplete="new-password">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Registracija</button>
+    </form>
+
+    <p class="text-center mt-16 muted">
+      Ze imas racun? <a href="/login.html">Prijava</a>
+    </p>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const nickname = document.getElementById('nickname').value.trim();
+      const password = document.getElementById('password').value;
+      const alertEl = document.getElementById('alert');
+      alertEl.style.display = 'none';
+
+      const result = await Auth.register(email, nickname, password);
+      if (result.error) {
+        alertEl.textContent = Auth.errorMessage(result.error);
+        alertEl.style.display = 'block';
+      } else {
+        location.href = '/lobby.html';
+      }
+    });
+  </script>
+</body>
+</html>
