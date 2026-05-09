@@ -2,16 +2,22 @@
 
 // Twister (3-handed hyper-turbo lottery SnG) configuration.
 // WHEEL weights sum to WHEEL_TOTAL; cryptographically secure roll selects tier.
-// Expected payout ratio per buy-in ≈ 1.348 → ~5.5% rake (industry norm 5-7%).
+//
+// Weights tuned for ~5.4% rake:
+//   E[multiplier] = sum(weight * multiplier) / WHEEL_TOTAL
+//                 = (167000 + 68500 + 23000 + 12175 + 1000 + 2000 + 10000) / 100000
+//                 = 2.83675
+//   Rake fraction = (3 - E[multiplier]) / 3 = 5.44% (industry norm: 5-7%)
+// The tiny chance of 1000x or 10000x is what makes Twister exciting.
 
 const WHEEL_TOTAL = 100000;
 const WHEEL = [
-  { multiplier:     2, weight: 75000, payouts: [1.0] },
-  { multiplier:     5, weight: 18000, payouts: [1.0] },
-  { multiplier:    10, weight:  5000, payouts: [1.0] },
-  { multiplier:    25, weight:  1500, payouts: [1.0] },
-  { multiplier:   100, weight:   480, payouts: [0.75, 0.25] },
-  { multiplier:  1000, weight:    19, payouts: [0.80, 0.20] },
+  { multiplier:     2, weight: 83500, payouts: [1.0] },
+  { multiplier:     5, weight: 13700, payouts: [1.0] },
+  { multiplier:    10, weight:  2300, payouts: [1.0] },
+  { multiplier:    25, weight:   487, payouts: [1.0] },
+  { multiplier:   100, weight:    10, payouts: [0.75, 0.25] },
+  { multiplier:  1000, weight:     2, payouts: [0.80, 0.20] },
   { multiplier: 10000, weight:     1, payouts: [0.85, 0.15] }
 ];
 

@@ -1,9 +1,11 @@
 'use strict';
 
 const lobby = require('./lobby');
+const twisterRuntime = require('./twisterRuntime');
 
 function attach(io, sessionMiddleware) {
   lobby.attachIO(io);
+  twisterRuntime.attachIO(io);
 
   io.engine.use(sessionMiddleware);
 

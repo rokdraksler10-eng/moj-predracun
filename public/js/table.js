@@ -13,6 +13,7 @@
   const metaRes = await fetch(`/api/lobby/tables/${tableId}`, { credentials: 'same-origin' }).then((r) => r.json());
   if (metaRes.error) { alert('Miza ne obstaja'); location.href = '/lobby.html'; return; }
   const tableMeta = metaRes.table;
+  const isTwister = tableMeta.kind === 'twister';
 
   // State held by client.
   let publicState = null;       // last TABLE_STATE
@@ -64,6 +65,33 @@
     publicState.showdownSeats = s.seats;
     render();
   });
+  socket.on('TWISTER_REVEAL', (p) => {
+    showTwisterBanner(`Multiplier: ${p.multiplier}x — Prize pool: ${p.prizePool} cipov`);
+  });
+  socket.on('TWISTER_FINISH', (p) => {
+    const lines = p.results
+      .sort((a, b) => (a.finishPos || 99) - (b.finishPos || 99))
+      .map((r) => `${r.finishPos}. ${r.nickname}: ${r.prize} cipov`);
+    alert(`Twister koncan!\nMultiplier: ${p.multiplier}x\n\n${lines.join('\n')}`);
+    setTimeout(() => { location.href = '/lobby.html'; }, 100);
+  });
+  socket.on('BLIND_LEVEL', (p) => {
+    showTwisterBanner(`Novi blindi: ${p.blinds.sb}/${p.blinds.bb}`, 4000);
+  });
+
+  function showTwisterBanner(text, durationMs = 6000) {
+    let el = document.getElementById('twister-banner');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'twister-banner';
+      el.style.cssText = 'position:fixed;top:60px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#f1c232,#e0a800);color:#000;padding:12px 24px;border-radius:8px;font-weight:700;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,0.6)';
+      document.body.appendChild(el);
+    }
+    el.textContent = text;
+    el.style.display = '';
+    clearTimeout(window._bannerTimer);
+    window._bannerTimer = setTimeout(() => { el.style.display = 'none'; }, durationMs);
+  }
 
   function findMySeat() {
     if (!publicState) return;
@@ -97,8 +125,8 @@
       div.dataset.seatIdx = i;
       if (!seat) {
         div.className = 'seat empty';
-        div.innerHTML = `<div>Sedi tu</div>`;
-        div.addEventListener('click', () => openBuyInDialog(i));
+        div.innerHTML = isTwister ? `<div>cakam...</div>` : `<div>Sedi tu</div>`;
+        if (!isTwister) div.addEventListener('click', () => openBuyInDialog(i));
       } else {
         div.className = 'seat occupied';
         if (publicState.hand && publicState.hand.toAct === i) div.classList.add('to-act');
