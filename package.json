@@ -1,21 +1,25 @@
 {
-  "name": "moj-predracun",
-  "version": "1.0.0",
-  "description": "PWA aplikacija za gradbene predračune",
+  "name": "slovenski-poker",
+  "version": "0.1.0",
+  "description": "Online poker lobby (Texas Hold'em No-Limit + Twister) - play money MVP",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "init-db": "node scripts/init-db.js"
+    "init-db": "node scripts/init-db.js",
+    "test": "node --test src/engine/*.test.js",
+    "smoke": "node scripts/smoke-test.js"
   },
   "engines": {
-    "node": "18.x"
+    "node": ">=20.0.0"
   },
   "dependencies": {
-    "better-sqlite3": "^9.4.3",
-    "cors": "^2.8.5",
-    "express": "^4.18.2",
-    "multer": "^2.1.0",
-    "pdfkit": "^0.14.0",
-    "puppeteer": "^24.37.5"
+    "bcrypt": "^5.1.1",
+    "better-sqlite3": "^11.3.0",
+    "connect-sqlite3": "^0.9.15",
+    "cookie": "^1.0.1",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "pokersolver": "^2.1.4",
+    "socket.io": "^4.8.0"
   }
 }
