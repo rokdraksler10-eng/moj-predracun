@@ -321,8 +321,11 @@ class CashTable {
     if (!handDone) return;
     this._clearActionTimer();
 
-    // Update seat stacks from engine state, write ledger, persist hand_seats final.
-    const ledgerEntries = [];
+    // Update seat stacks from engine state and persist hand_seats with net.
+    // NOTE: We do NOT write HAND_WIN/HAND_LOSS rows to chip_transactions —
+    // chip_transactions tracks user *balance* changes (buy-in / cash-out), and
+    // the table stack is a separate "chip escrow" reflected in seat.stack.
+    // Per-hand attribution is captured in hand_seats.net for analytics.
     const db = getDb();
     const seatUpdate = db.prepare(
       `UPDATE hand_seats SET ending_stack=?, net=?, result=? WHERE hand_id=? AND seat=?`
@@ -339,20 +342,6 @@ class CashTable {
       const result = p.folded ? 'folded' :
         (handDone.winningsBySeat[p.seat] > 0 ? 'won' : 'lost');
       seatUpdate.run(endStack, net, result, this.handDbId, p.seat);
-
-      if (net !== 0) {
-        ledgerEntries.push({
-          userId: seat.userId,
-          delta: net,
-          reason: net > 0 ? ledger.REASONS.HAND_WIN : ledger.REASONS.HAND_LOSS,
-          refType: 'hand',
-          refId: this.handDbId
-        });
-      }
-    }
-
-    if (ledgerEntries.length > 0) {
-      ledger.writeMany(ledgerEntries);
     }
 
     db.prepare(`UPDATE hands SET board=?, ended_at=CURRENT_TIMESTAMP WHERE id=?`)
