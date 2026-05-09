@@ -21,9 +21,19 @@ npm start          # streznik na http://localhost:3456
 ## Razvoj
 
 ```bash
-npm test           # unit testi za engine module
-npm run smoke      # 3-socket scripted test proti running serverju
+npm test                                    # 28 unit testov za engine module
+PORT=3457 node server.js &                  # zazeni server
+PORT=3457 node scripts/smoke-test.js        # mini test: 3 sockets, fold-out hand
+PORT=3457 node scripts/smoke-test-full.js   # full test: 3 sockets, raise+call hand do showdown-a
 ```
+
+## Manualno testiranje
+
+1. Odpri 3 Chrome incognito okna.
+2. V vsakem registriraj nov racun (10000 cipov bonus).
+3. Vsi trije odprejo `/lobby.html`.
+4. **Cash mize**: kliknejo NL10, kliknejo prazen sedez, buy-in 1000 cipov, igrajo.
+5. **Twister**: kliknejo "Pridruzi se" pri 1-cipovem twisterju. Ko vsi trije, kolo zavrti multiplier in igra zacne.
 
 ## Mape
 
