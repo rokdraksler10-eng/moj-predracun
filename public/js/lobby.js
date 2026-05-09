@@ -60,15 +60,17 @@
       const row = document.createElement('div');
       row.className = 'table-row';
       row.dataset.tableId = t.id;
+      const queueSize = t.queueSize || 0;
       row.innerHTML = `
         <span class="stake">${t.min_buyin} cipov</span>
         <span class="blinds">${t.small_blind}/${t.big_blind}</span>
-        <span></span>
-        <span class="seats" data-queue>0/3</span>
-        <span class="pot">${500} stack</span>
+        <span class="muted">3-handed hyper</span>
+        <span class="seats" data-queue>${queueSize}/3</span>
+        <span class="pot">500 stack</span>
         <span><button class="btn btn-primary">Pridruzi se</button></span>
       `;
       row.querySelector('button').addEventListener('click', () => {
+        socket.emit('TWISTER_REGISTER', { tableId: t.id });
         location.href = `/table.html?id=${t.id}`;
       });
       twisterEl.appendChild(row);
