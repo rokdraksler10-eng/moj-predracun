@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobby — Slovenski Poker</title>
+  <link rel="stylesheet" href="/css/poker.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Slovenski Poker</div>
+    <div>
+      <span class="balance" id="balance">— cipov</span>
+      <span class="muted" id="nickname"></span>
+      <button class="btn" id="logout-btn">Odjava</button>
+    </div>
+  </div>
+
+  <div class="lobby-container">
+    <div class="tabs">
+      <div class="tab active" data-tab="cash">Cash mize</div>
+      <div class="tab" data-tab="twister">Twister</div>
+    </div>
+
+    <div id="tab-cash" class="tab-content">
+      <div class="table-list-header">
+        <span>Stake</span>
+        <span>Blinds</span>
+        <span></span>
+        <span>Igralci</span>
+        <span>Avg pot</span>
+        <span>Buy-in</span>
+      </div>
+      <div class="table-list" id="cash-tables"></div>
+    </div>
+
+    <div id="tab-twister" class="tab-content" style="display:none">
+      <div class="table-list-header">
+        <span>Buy-in</span>
+        <span>Blinds (start)</span>
+        <span></span>
+        <span>V vrsti</span>
+        <span>Stack</span>
+        <span></span>
+      </div>
+      <div class="table-list" id="twister-tables"></div>
+    </div>
+  </div>
+
+  <script src="/js/auth.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/lobby.js"></script>
+</body>
+</html>
